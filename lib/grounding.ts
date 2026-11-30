@@ -67,7 +67,8 @@ export function checkGrounding(c: PageContent, prospectName: string): GroundingR
 
   // 2. Every figure traces back to a selected case study
   const allowed = new Map<string, string>();
-  for (const cs of selected) for (const n of numbersIn(caseStudyText(cs))) if (!allowed.has(n)) allowed.set(n, cs.client);
+  for (const cs of selected)
+    for (const n of new Set(numbersIn(caseStudyText(cs)))) allowed.set(n, allowed.has(n) ? `${allowed.get(n)} / ${cs.client}` : cs.client);
   for (const n of numbersIn(prospectName)) allowed.set(n, `${prospectName} (company name)`);
   const unknown: string[] = [];
   for (const { where, text } of publicTexts(c)) {
