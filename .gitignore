@@ -1,6 +1,7 @@
 node_modules
 .next
-data/db.json
+data/*.json
+data/*.tmp
 next-env.d.ts
 *.tsbuildinfo
 .claude/
