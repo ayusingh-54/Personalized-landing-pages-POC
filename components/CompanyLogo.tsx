@@ -5,7 +5,8 @@ const favicon = (domain: string) => `https://www.google.com/s2/favicons?domain=$
 
 /** Company logo with a fallback chain: enriched logo -> favicon service -> monogram. */
 export function CompanyLogo({ src, name, domain, size = 36 }: { src?: string; name: string; domain?: string; size?: number }) {
-  const chain = [src, domain ? favicon(domain) : undefined].filter((s, i, a): s is string => !!s && a.indexOf(s) === i);
+  const sample = domain?.endsWith(".example"); // fictional sample companies get a monogram
+  const chain = (sample ? [] : [src, domain ? favicon(domain) : undefined]).filter((s, i, a): s is string => !!s && a.indexOf(s) === i);
   const [idx, setIdx] = useState(0);
   const ref = useRef<HTMLImageElement>(null);
   const current = chain[idx];

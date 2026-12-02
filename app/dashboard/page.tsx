@@ -1,8 +1,7 @@
 "use client";
-import Link from "next/link";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { CompanyLogo } from "@/components/CompanyLogo";
-import { FernMark } from "@/components/FernMark";
+import { DashHeader } from "@/components/DashHeader";
 import { BRAND, CASE_STUDIES } from "@/lib/content";
 import type { DashboardState } from "@/lib/view";
 
@@ -114,22 +113,16 @@ export default function Dashboard() {
 
   return (
     <div className="dash">
-      <header className="dash-top">
-        <div className="dash-brand">
-          <FernMark size={24} />
-          <span>{BRAND.name}</span>
-          <span className="dash-sub">High-intent visitors</span>
-        </div>
-        <div className="dash-chips">
-          <span className={`chip ${config.ai ? "chip-on" : ""}`} title={config.ai ? "Pages are written by Claude and fact-checked" : "Set ANTHROPIC_API_KEY to use Claude"}>
-            Writer: {config.ai ? `Claude (${config.model})` : "rules-based, no API key"}
-          </span>
-          <span className={`chip ${config.slack ? "chip-on" : ""}`}>Alerts: {config.slack ? "Slack + on-screen" : "on-screen"}</span>
-          <Link href="/" className="chip chip-link" target="_blank">
-            Website ↗
-          </Link>
-        </div>
-      </header>
+      <DashHeader
+        chips={
+          <>
+            <span className={`chip ${config.ai ? "chip-on" : ""}`} title={config.ai ? "Pages are written by Claude and fact-checked" : "Set ANTHROPIC_API_KEY to use Claude"}>
+              Writer: {config.ai ? `Claude (${config.model})` : "rules-based, no API key"}
+            </span>
+            <span className={`chip ${config.slack ? "chip-on" : ""}`}>Alerts: {config.slack ? "Slack + on-screen" : "on-screen"}</span>
+          </>
+        }
+      />
 
       <section className="stats">
         <div>
@@ -176,7 +169,7 @@ export default function Dashboard() {
                           <CompanyLogo src={logo(c)} name={c.name} domain={c.domain} size={34} />
                           <div>
                             <strong>{c.name}</strong>
-                            <span>{c.domain}</span>
+                            <span>{c.domain}{c.source === "buyer-finder" ? " · via Buyer Finder" : ""}</span>
                           </div>
                         </div>
                       </td>

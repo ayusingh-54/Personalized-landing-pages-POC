@@ -93,7 +93,8 @@ async function fetchHomepage(domain: string): Promise<{ html: string; url: strin
 
 export async function enrichCompany(c: Company): Promise<Enrichment> {
   const now = new Date().toISOString();
-  const home = await fetchHomepage(c.domain);
+  // ".example" domains are sample data: never fetch them, use the stored profile
+  const home = c.domain.endsWith(".example") ? null : await fetchHomepage(c.domain);
   if (home) {
     const title = meta(home.html, "og:title") ?? decode(home.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
     const metaDescs = [meta(home.html, "description"), meta(home.html, "og:description")].filter((d): d is string => !!d);
