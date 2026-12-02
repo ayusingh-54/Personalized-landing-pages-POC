@@ -1,3 +1,5 @@
+import type { BuyerNote } from "./buyer-agent";
+import type { Candidate, Excluded } from "./buyers";
 import type { IndustryOrOther } from "./content";
 
 export type Status = "watching" | "generating" | "ready" | "failed";
@@ -27,6 +29,7 @@ export interface Company {
   progress?: { step: string; at: string }[];
   error?: string;
   addedLive?: boolean;
+  source?: "website" | "buyer-finder" | "agent";
 }
 
 export interface VisitEvent {
@@ -75,6 +78,8 @@ export interface LandingPage {
   grounding: GroundingReport;
   enrichment: Enrichment;
   booking?: { slot: string; name: string; at: string };
+  /** false = draft awaiting owner approval (agent pages). Undefined means published. */
+  published?: boolean;
 }
 
 export interface Notification {
@@ -93,4 +98,22 @@ export interface DB {
   events: VisitEvent[];
   pages: LandingPage[];
   notifications: Notification[];
+  buyerRun?: BuyerRun;
+}
+
+export interface BuyerRun {
+  id: string;
+  status: "running" | "done" | "failed";
+  startedAt: string;
+  finishedAt?: string;
+  steps: { step: string; at: string }[];
+  writer?: "claude" | "rules";
+  model?: string;
+  aiError?: string;
+  brief?: string;
+  stats?: { events: number; people: number; companies: number };
+  candidates?: Candidate[];
+  notes?: BuyerNote[];
+  excluded?: Excluded[];
+  error?: string;
 }

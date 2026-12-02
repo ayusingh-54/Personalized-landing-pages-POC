@@ -123,13 +123,14 @@ export async function runGeneration(companyId: string) {
     // Keep the existing URL on regenerate so a link already sent to the prospect keeps working.
     const slug = company.pageSlug ?? `${companyId}-${Math.random().toString(36).slice(2, 6)}`;
     const url = `/for/${slug}`;
-    const message = `${company.name} is high intent. Their page is ready.`;
-    const slack = await sendSlack(message, url);
+    const isAgent = company.source === "agent";
+    const message = isAgent ? `Draft page for ${company.name} is ready for review.` : `${company.name} is high intent. Their page is ready.`;
+    const slack = await sendSlack(message, isAgent ? `/agent/companies/${companyId.replace(/^agent-/, "")}` : url);
 
     await mutate((d) => {
       const c = d.companies.find((x) => x.id === companyId)!;
       d.pages = d.pages.filter((p) => p.companyId !== companyId);
-      d.pages.push({ slug, companyId, createdAt: new Date().toISOString(), writer, model, attempts: Math.max(attempts, 1), content: content!, grounding, enrichment });
+      d.pages.push({ slug, companyId, createdAt: new Date().toISOString(), writer, model, attempts: Math.max(attempts, 1), content: content!, grounding, enrichment, ...(isAgent ? { published: false } : {}) });
       c.status = "ready";
       c.pageSlug = slug;
       c.progress = [...(c.progress ?? []), { step: slack === "sent" ? "Page ready, Slack notified" : "Page ready", at: new Date().toISOString() }];

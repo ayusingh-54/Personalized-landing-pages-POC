@@ -267,3 +267,4 @@ blockquote cite { display: block; font-family: var(--sans); font-style: normal; 
   .dash-grid, .detail { grid-template-columns: 1fr; }
   .site-nav, .site main, .lp { padding-left: 22px; padding-right: 22px; }
 }
+.lp-draft { background: #fbf1d3; color: #6b4e00; text-align: center; font-size: 13px; font-weight: 600; padding: 8px 16px; border-bottom: 1px solid #ecd9a0; }

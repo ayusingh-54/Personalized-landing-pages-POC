@@ -1,10 +1,11 @@
+import { baseUrl } from "./base-url";
 import type { Notification } from "./types";
 
 /** Posts to a Slack incoming webhook when SLACK_WEBHOOK_URL is set. */
 export async function sendSlack(text: string, url?: string): Promise<Notification["slack"]> {
   const hook = process.env.SLACK_WEBHOOK_URL;
   if (!hook) return "not_configured";
-  const base = process.env.PUBLIC_BASE_URL ?? "http://localhost:3000";
+  const base = baseUrl();
   const link = url ? `${base}${url}` : undefined;
   try {
     const res = await fetch(hook, {

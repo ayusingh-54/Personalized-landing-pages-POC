@@ -30,9 +30,12 @@ function nextSlots(): string[] {
   return out.slice(0, 6);
 }
 
-export default async function LandingPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function LandingPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string }> }) {
   const page = await getPage((await params).slug);
   if (!page) notFound();
+  // Agent pages are drafts until the owner approves them; the owner previews with ?preview=1
+  const draft = page.published === false;
+  if (draft && (await searchParams).preview !== "1") notFound();
   const { content: c, enrichment: e } = page;
   const studies = c.caseStudies
     .map((s) => ({ cs: caseStudyById(s.id), why: s.whyRelevant }))
@@ -41,6 +44,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="lp">
+      {draft && <div className="lp-draft">Draft preview. Not published: the public link stays offline until the owner approves this page.</div>}
       <header className="lp-top">
         <div className="lp-lockup">
           <span className="lp-fern">

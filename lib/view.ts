@@ -4,7 +4,7 @@ import { readDB } from "./store";
 
 export async function dashboardState() {
   const db = await readDB();
-  const companies = db.companies.map((c) => {
+  const companies = db.companies.filter((c) => c.source !== "agent").map((c) => {
     const events = db.events.filter((e) => e.companyId === c.id).sort((a, b) => b.at.localeCompare(a.at));
     const summary = scoreEvents(events);
     const page = db.pages.find((p) => p.slug === c.pageSlug);
@@ -20,7 +20,7 @@ export async function dashboardState() {
   companies.sort((a, b) => b.summary.score - a.summary.score);
   return {
     companies,
-    notifications: [...db.notifications].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 20),
+    notifications: [...db.notifications].filter((n) => !n.companyId.startsWith("agent-")).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 20),
     config: { ai: aiEnabled(), model: MODEL, slack: !!process.env.SLACK_WEBHOOK_URL, threshold: RULES.threshold, rules: RULE_TEXT },
   };
 }
