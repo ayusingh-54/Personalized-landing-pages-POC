@@ -2,11 +2,18 @@ import Link from "next/link";
 import { DemoBar } from "@/components/DemoBar";
 import { FernMark } from "@/components/FernMark";
 import { Tracker } from "@/components/Tracker";
+import { readAgent } from "@/lib/agent/store";
 import { BRAND } from "@/lib/content";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+// Rendered per request so the snippet always carries the current site key.
+export const dynamic = "force-dynamic";
+
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const siteKey = (await readAgent()).settings.siteKey;
   return (
     <div className="site">
+      {/* Buyer Intent Agent tracking snippet, installed the same way a customer would */}
+      <script async src="/t.js" data-site={siteKey} />
       <DemoBar />
       <Tracker />
       <header className="site-nav">
