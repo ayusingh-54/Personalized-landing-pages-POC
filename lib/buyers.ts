@@ -15,7 +15,6 @@ export const POINTS: Record<EngagementType, number> = {
   linkedin_comment: 4,
   linkedin_repost: 3,
   linkedin_follow: 2,
-  linkedin_profile_visit: 3,
 };
 const PRICING_CLICK_BONUS = 5;
 
@@ -35,7 +34,6 @@ export const ENGAGEMENT_RULES = [
   { label: "Newsletter reply", points: "+8" },
   { label: "LinkedIn like / follow", points: "+1 / +2" },
   { label: "LinkedIn comment / repost", points: "+4 / +3" },
-  { label: "LinkedIn page visit", points: "+3" },
   { label: "Website visit score", points: "counts half" },
   { label: "Each extra person engaging", points: "+5" },
   { label: "Active on 2+ channels", points: "+10" },
@@ -97,7 +95,6 @@ function describeActions(evts: EngagementEvent[]): string {
   if (pricing) parts.push(`clicked the pricing link ${pricing}×`);
   if (other) parts.push(`clicked ${plural(other, "other link")}`);
   if (c("newsletter_reply")) parts.push(`replied to ${plural(c("newsletter_reply"), "newsletter")}`);
-  if (c("linkedin_profile_visit")) parts.push(`visited our LinkedIn page ${c("linkedin_profile_visit")}×`);
   if (c("linkedin_comment")) parts.push(`left ${plural(c("linkedin_comment"), "comment")}`);
   if (c("linkedin_repost")) parts.push(`reposted ${c("linkedin_repost")}×`);
   if (c("linkedin_like")) parts.push(`liked ${plural(c("linkedin_like"), "post")}`);
@@ -163,7 +160,6 @@ export function analyseBuyers(db: DB, now = Date.now()) {
     const signals: string[] = [];
     if (pricingClicks) signals.push(`Pricing link clicked ${pricingClicks}× in the newsletter`);
     if (counts.newsletter_reply) signals.push(`Replied to the newsletter ${counts.newsletter_reply}×`);
-    if (counts.linkedin_profile_visit) signals.push(`${counts.linkedin_profile_visit} visits to our LinkedIn page`);
     if (engagedPeople.length > 1) signals.push(`${engagedPeople.length} people engaging (buying committee forming)`);
     if (peopleSummary.some((x) => x.persona === "decision-maker")) signals.push("A talent or HR decision-maker is engaging");
     if (byChannel.website > 0) signals.push("Also visiting our website");

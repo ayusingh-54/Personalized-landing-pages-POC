@@ -243,7 +243,7 @@ export function parseCsv(text: string): string[][] {
 }
 
 const ENGAGEMENT: Record<string, Record<string, SignalType>> = {
-  linkedin: { like: "linkedin_like", reaction: "linkedin_like", comment: "linkedin_comment", repost: "linkedin_repost", share: "linkedin_repost", follow: "linkedin_follow", page_visit: "linkedin_page_visit", visit: "linkedin_page_visit", profile_visit: "linkedin_page_visit" },
+  linkedin: { like: "linkedin_like", reaction: "linkedin_like", comment: "linkedin_comment", repost: "linkedin_repost", share: "linkedin_repost", follow: "linkedin_follow" },
   instagram: { like: "instagram_like", comment: "instagram_comment" },
   newsletter: { open: "newsletter_open", click: "newsletter_click", reply: "newsletter_reply" },
 };

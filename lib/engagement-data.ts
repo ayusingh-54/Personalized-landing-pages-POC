@@ -1,7 +1,7 @@
 // Sample newsletter + LinkedIn engagement data for the Buyer Finder agent.
 // Every company and person here is fictional (".example" domains), so no real
 // person's activity is invented. In production this would come from the
-// newsletter platform (opens, clicks, replies) and LinkedIn page analytics.
+// newsletter platform (opens, clicks, replies) and LinkedIn post engagement (likes, comments, reposts, follows).
 
 export type Region = "North America" | "UK & Europe" | "APAC";
 
@@ -31,8 +31,7 @@ export type EngagementType =
   | "linkedin_like"
   | "linkedin_comment"
   | "linkedin_repost"
-  | "linkedin_follow"
-  | "linkedin_profile_visit";
+  | "linkedin_follow";
 
 export interface EngagementEvent {
   id: string;
@@ -98,7 +97,6 @@ type Spec = {
   comments?: number;
   reposts?: number;
   follows?: number;
-  visits?: number; // LinkedIn company page / profile visits
   lastDaysAgo: number; // most recent activity
 };
 
@@ -106,31 +104,31 @@ const p = (id: string, name: string, title: string, firmId: string | null): Pers
 
 const SPECS: Spec[] = [
   // Corbel: buying committee forming, pricing clicks, recent
-  { person: p("corbel-1", "Dana Kowalski", "Head of Talent Acquisition", "corbel"), opens: 6, clicks: ["pricing", "pricing", "case-study"], visits: 3, likes: 2, lastDaysAgo: 2 },
-  { person: p("corbel-2", "Marcus Lee", "Chief People Officer", "corbel"), opens: 3, visits: 4, likes: 1, lastDaysAgo: 4 },
+  { person: p("corbel-1", "Dana Kowalski", "Head of Talent Acquisition", "corbel"), opens: 6, clicks: ["pricing", "pricing", "case-study"], likes: 2, lastDaysAgo: 2 },
+  { person: p("corbel-2", "Marcus Lee", "Chief People Officer", "corbel"), opens: 3, likes: 1, lastDaysAgo: 4 },
   { person: p("corbel-3", "Priya Shah", "Recruiter", "corbel"), opens: 5, clicks: ["product"], comments: 2, likes: 3, follows: 1, lastDaysAgo: 3 },
   // Bluewater: logistics, reacting to driver-hiring content, reply
-  { person: p("bluewater-1", "Elliot Grant", "VP People", "bluewater"), opens: 5, clicks: ["case-study", "pricing"], replies: 1, visits: 2, lastDaysAgo: 1 },
+  { person: p("bluewater-1", "Elliot Grant", "VP People", "bluewater"), opens: 5, clicks: ["case-study", "pricing"], replies: 1, lastDaysAgo: 1 },
   { person: p("bluewater-2", "Hannah Ruiz", "Talent Acquisition Partner", "bluewater"), opens: 4, likes: 3, comments: 1, reposts: 1, lastDaysAgo: 3 },
   // Ridgeline: healthcare, steady
-  { person: p("ridgeline-1", "Dr. Omar Haddad", "Chief Operating Officer", "ridgeline"), opens: 4, clicks: ["case-study"], visits: 2, lastDaysAgo: 6 },
+  { person: p("ridgeline-1", "Dr. Omar Haddad", "Chief Operating Officer", "ridgeline"), opens: 4, clicks: ["case-study"], lastDaysAgo: 6 },
   { person: p("ridgeline-2", "Leah Morgan", "HR Manager", "ridgeline"), opens: 5, likes: 2, follows: 1, lastDaysAgo: 8 },
   // Marlow & Finch: retail, mostly LinkedIn
-  { person: p("marlow-1", "Grace Whitaker", "Director of Talent Acquisition", "marlow"), likes: 4, comments: 2, visits: 3, follows: 1, lastDaysAgo: 5 },
+  { person: p("marlow-1", "Grace Whitaker", "Director of Talent Acquisition", "marlow"), likes: 4, comments: 2, follows: 1, lastDaysAgo: 5 },
   { person: p("marlow-2", "Tom Becker", "HR Coordinator", "marlow"), opens: 3, lastDaysAgo: 12 },
   // Tessellate: software, adjacent industry
   { person: p("tessellate-1", "Nina Alvarez", "Head of Talent", "tessellate"), opens: 5, clicks: ["pricing"], likes: 2, lastDaysAgo: 7 },
   // Helix: great fit, barely engaged
   { person: p("helix-1", "Robert Chen", "HR Director", "helix"), opens: 2, lastDaysAgo: 18 },
   // Ostara: UK, food manufacturing
-  { person: p("ostara-1", "Fiona Clarke", "People Director", "ostara"), opens: 4, clicks: ["blog"], likes: 2, visits: 1, lastDaysAgo: 9 },
+  { person: p("ostara-1", "Fiona Clarke", "People Director", "ostara"), opens: 4, clicks: ["blog"], likes: 2, lastDaysAgo: 9 },
   // Pinecrest: big healthcare, coordinator-level interest only
   { person: p("pinecrest-1", "Sam Patel", "Recruitment Coordinator", "pinecrest"), opens: 6, clicks: ["product"], likes: 3, lastDaysAgo: 4 },
   { person: p("pinecrest-2", "Karen Doyle", "HR Generalist", "pinecrest"), opens: 3, lastDaysAgo: 15 },
   // Arbor: small healthcare
   { person: p("arbor-1", "Jasmine Wu", "Practice HR Manager", "arbor"), opens: 4, clicks: ["pricing"], lastDaysAgo: 10 },
   // Halcyon: big EU logistics, old activity
-  { person: p("halcyon-1", "Lukas Brandt", "Head of Talent Acquisition", "halcyon"), opens: 3, likes: 2, visits: 1, lastDaysAgo: 27 },
+  { person: p("halcyon-1", "Lukas Brandt", "Head of Talent Acquisition", "halcyon"), opens: 3, likes: 2, lastDaysAgo: 27 },
   // Vantage: small manufacturer, enthusiastic
   { person: p("vantage-1", "Chris Ortega", "Co-founder & COO", "vantage"), opens: 6, clicks: ["pricing"], likes: 4, comments: 1, lastDaysAgo: 3 },
   // Nimbus: wrong industry and region
@@ -138,15 +136,15 @@ const SPECS: Spec[] = [
   // Crumb: far too small
   { person: p("crumb-1", "Ben Marsh", "Owner", "crumb"), opens: 6, likes: 5, comments: 2, lastDaysAgo: 2 },
   // Stafflab: recruitment agency, very engaged (a partner, not a buyer)
-  { person: p("ledgerlab-1", "Olivia Stone", "Partner", "ledgerlab"), opens: 6, clicks: ["pricing", "case-study", "product"], likes: 6, comments: 4, reposts: 2, visits: 5, lastDaysAgo: 1 },
-  { person: p("ledgerlab-2", "Ravi Menon", "Senior Consultant", "ledgerlab"), opens: 5, likes: 3, visits: 2, lastDaysAgo: 2 },
+  { person: p("ledgerlab-1", "Olivia Stone", "Partner", "ledgerlab"), opens: 6, clicks: ["pricing", "case-study", "product"], likes: 6, comments: 4, reposts: 2, lastDaysAgo: 1 },
+  { person: p("ledgerlab-2", "Ravi Menon", "Senior Consultant", "ledgerlab"), opens: 5, likes: 3, lastDaysAgo: 2 },
   // Hireloop: competitor watching us
-  { person: p("payquill-1", "Derek Hall", "Product Marketing Manager", "payquill"), opens: 6, clicks: ["pricing", "pricing", "product"], visits: 6, likes: 1, lastDaysAgo: 1 },
+  { person: p("payquill-1", "Derek Hall", "Product Marketing Manager", "payquill"), opens: 6, clicks: ["pricing", "pricing", "product"], likes: 1, lastDaysAgo: 1 },
   // Kitebase: existing customer
   { person: p("kitebase-1", "Sam Okafor", "Head of Talent Acquisition", "kitebase"), opens: 5, likes: 3, reposts: 1, lastDaysAgo: 3 },
   // Individuals with no company
   { person: p("ind-1", "Jordan Price", "HR student", null), opens: 6, likes: 6, comments: 3, lastDaysAgo: 1 },
-  { person: p("ind-2", "Mia Kaur", "Open to work: recruiter", null), opens: 4, likes: 4, visits: 2, lastDaysAgo: 2 },
+  { person: p("ind-2", "Mia Kaur", "Open to work: recruiter", null), opens: 4, likes: 4, lastDaysAgo: 2 },
 ];
 
 export const PEOPLE: Person[] = SPECS.map((s) => s.person);
@@ -178,16 +176,13 @@ export function buildEngagementEvents(now = Date.now()): EngagementEvent[] {
     const li = (type: EngagementType, count = 0, offset = 0) => {
       for (let k = 0; k < count; k++) {
         const target = post(k + offset);
-        push(s, { channel: "linkedin", type, ref: type === "linkedin_profile_visit" || type === "linkedin_follow" ? "Fernway LinkedIn page" : target.title, at: iso(Math.max(s.lastDaysAgo, target.daysAgo - 0.5 - k * 0.1), 14 + k) });
+        push(s, { channel: "linkedin", type, ref: type === "linkedin_follow" ? "Fernway LinkedIn page" : target.title, at: iso(Math.max(s.lastDaysAgo, target.daysAgo - 0.5 - k * 0.1), 14 + k) });
       }
     };
     li("linkedin_like", s.likes);
     li("linkedin_comment", s.comments, 1);
     li("linkedin_repost", s.reposts, 2);
     li("linkedin_follow", s.follows, 3);
-    for (let k = 0; k < (s.visits ?? 0); k++) {
-      push(s, { channel: "linkedin", type: "linkedin_profile_visit", ref: "Fernway LinkedIn page", at: iso(s.lastDaysAgo + k * 2.5, 16) });
-    }
   }
   return events.sort((a, b) => b.at.localeCompare(a.at));
 }

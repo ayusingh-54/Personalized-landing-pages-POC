@@ -24,7 +24,7 @@ export interface BuyerNote {
 
 const SYSTEM = `You are a B2B sales analyst for ${BRAND.name} (${BRAND.oneLiner})
 
-You receive companies that engaged with our newsletter, LinkedIn page and website, already scored against our ideal customer profile (ICP). For each company write a short note for a sales rep.
+You receive companies that engaged with our newsletter, LinkedIn posts and website, already scored against our ideal customer profile (ICP). For each company write a short note for a sales rep.
 
 Rules (a validator rejects notes that break them):
 1. Use ONLY the evidence given for that company. Every number you write must appear in that company's evidence. Do not estimate, total up, or invent numbers, dates, budgets, tools or intentions.

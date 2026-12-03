@@ -70,7 +70,7 @@ export default async function SignalsPage() {
           <section className="ag-card">
             <h2>Import social or newsletter engagement</h2>
             <p className="small" style={{ marginBottom: 10 }}>
-              Columns: <code>{CSV_COLUMNS.join(", ")}</code>. Engagement: like, comment, repost, follow, page_visit (LinkedIn); like, comment (Instagram); open, click, reply (newsletter). A row needs a company domain (or work email) to match a company; a company name alone becomes an uncertain match for you to confirm.
+              Columns: <code>{CSV_COLUMNS.join(", ")}</code>. Engagement: like, comment, repost, follow (LinkedIn); like, comment (Instagram); open, click, reply (newsletter). A row needs a company domain (or work email) to match a company; a company name alone becomes an uncertain match for you to confirm.
             </p>
             <CsvImport sample={SAMPLE} />
             <p className="ag-note">The sample CSV uses fictional .example companies.</p>

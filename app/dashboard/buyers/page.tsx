@@ -15,7 +15,7 @@ type State = {
   tierRules: { tier: string; rule: string }[];
   sources: {
     newsletter: { issues: number; opens: number; clicks: number; replies: number };
-    linkedin: { posts: number; likes: number; comments: number; reposts: number; follows: number; visits: number };
+    linkedin: { posts: number; likes: number; comments: number; reposts: number; follows: number };
     people: number;
     website: number;
   };
@@ -33,7 +33,6 @@ const ACTION_LABEL: Record<string, string> = {
   linkedin_comment: "commented on",
   linkedin_repost: "reposted",
   linkedin_follow: "followed",
-  linkedin_profile_visit: "visited",
 };
 
 function ago(iso: string) {
@@ -100,7 +99,7 @@ export default function BuyerFinder() {
         <div>
           <h1>Buyer Finder</h1>
           <p>
-            Reads who is opening and clicking the newsletter and engaging with the LinkedIn page, joins it with website visits, scores every company against
+            Reads who is opening and clicking the newsletter and engaging with LinkedIn posts, joins it with website visits, scores every company against
             the ICP and lists the likely buyers, with who to contact and what to lead with.
           </p>
         </div>
@@ -232,7 +231,7 @@ export default function BuyerFinder() {
               <li>
                 <span>LinkedIn · {s.sources.linkedin.posts} posts</span>
                 <strong>
-                  {s.sources.linkedin.likes + s.sources.linkedin.comments + s.sources.linkedin.reposts} reactions · {s.sources.linkedin.visits} page visits
+                  {s.sources.linkedin.likes + s.sources.linkedin.comments + s.sources.linkedin.reposts} reactions · {s.sources.linkedin.follows} follows
                 </strong>
               </li>
               <li>

@@ -49,7 +49,6 @@ const TYPE_MAP: Record<EngagementType, SignalType> = {
   linkedin_comment: "linkedin_comment",
   linkedin_repost: "linkedin_repost",
   linkedin_follow: "linkedin_follow",
-  linkedin_profile_visit: "linkedin_page_visit",
 };
 
 // [firm, [[daysAgo, paths]]]: website sessions identified by the (mock) visitor-ID provider

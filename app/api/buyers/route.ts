@@ -18,7 +18,7 @@ export async function GET() {
     tierRules: TIER_RULES,
     sources: {
       newsletter: { issues: NEWSLETTER_ISSUES.length, opens: count("newsletter_open"), clicks: count("newsletter_click"), replies: count("newsletter_reply") },
-      linkedin: { posts: LINKEDIN_POSTS.length, likes: count("linkedin_like"), comments: count("linkedin_comment"), reposts: count("linkedin_repost"), follows: count("linkedin_follow"), visits: count("linkedin_profile_visit") },
+      linkedin: { posts: LINKEDIN_POSTS.length, likes: count("linkedin_like"), comments: count("linkedin_comment"), reposts: count("linkedin_repost"), follows: count("linkedin_follow") },
       people: PEOPLE.length,
       website: db.companies.length,
     },

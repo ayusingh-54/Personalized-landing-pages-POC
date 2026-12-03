@@ -14,7 +14,6 @@ export const SIGNAL_TYPES = [
   "linkedin_comment",
   "linkedin_repost",
   "linkedin_follow",
-  "linkedin_page_visit",
   "instagram_like",
   "instagram_comment",
   "newsletter_open",
