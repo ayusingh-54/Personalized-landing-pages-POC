@@ -61,7 +61,7 @@ export interface Candidate {
   mappedIndustry: string;
   employees: number;
   region: string;
-  erp: string;
+  ats: string; // current hiring system (ATS or HRIS)
   description: string;
   fit: { score: number; criteria: FitCriterion[] };
   engagement: {
@@ -165,7 +165,7 @@ export function analyseBuyers(db: DB, now = Date.now()) {
     if (counts.newsletter_reply) signals.push(`Replied to the newsletter ${counts.newsletter_reply}×`);
     if (counts.linkedin_profile_visit) signals.push(`${counts.linkedin_profile_visit} visits to our LinkedIn page`);
     if (engagedPeople.length > 1) signals.push(`${engagedPeople.length} people engaging (buying committee forming)`);
-    if (peopleSummary.some((x) => x.persona === "decision-maker")) signals.push("A finance decision-maker is engaging");
+    if (peopleSummary.some((x) => x.persona === "decision-maker")) signals.push("A talent or HR decision-maker is engaging");
     if (byChannel.website > 0) signals.push("Also visiting our website");
     if (lastActiveDays <= 3) signals.push("Active in the last 3 days");
 
@@ -178,7 +178,7 @@ export function analyseBuyers(db: DB, now = Date.now()) {
       mappedIndustry: mapped,
       employees: firm.employees,
       region: firm.region,
-      erp: firm.erp,
+      ats: firm.ats,
       description: firm.description,
       fit,
       engagement: { score: engagementScore, raw: Math.round(raw), byChannel: { newsletter: Math.round(byChannel.newsletter), linkedin: Math.round(byChannel.linkedin), website: Math.round(byChannel.website) }, counts, pricingClicks, people: peopleSummary, lastActiveDays, channels },
@@ -208,7 +208,7 @@ export function allowedNumbers(c: Candidate): Set<string> {
   for (const x of c.engagement.people) for (const m of x.actions.match(/\d+/g) ?? []) nums.add(m);
   for (const s of c.signals) for (const m of s.match(/\d+/g) ?? []) nums.add(m);
   for (const m of c.description.match(/\d+/g) ?? []) nums.add(m);
-  for (const m of `${c.erp} ${c.region}`.match(/\d+/g) ?? []) nums.add(m); // e.g. "Dynamics 365", "Sage 200"
+  for (const m of `${c.ats} ${c.region}`.match(/\d+/g) ?? []) nums.add(m); // e.g. "Workday", "SuccessFactors"
   return nums;
 }
 

@@ -71,11 +71,11 @@ function rulesDrafts(c: AgentCompany, r: Research | undefined, contact: { name: 
   const cs = caseStudyById(r?.recommended_case_study ?? "") ?? CASE_STUDIES[0];
   const first = contact?.name.split(" ")[0];
   const metric = cs.results[0];
-  const pain = r?.likely_pain_points[0]?.split(":")[0]?.toLowerCase() ?? "invoice processing";
+  const pain = r?.likely_pain_points[0]?.split(":")[0]?.toLowerCase() ?? "filling open roles";
   const body = [
     `Hi ${first ?? "there"},`,
     "",
-    `I work with finance teams at companies like ${c.name}, where ${pain} tends to take more time than it should.`,
+    `I work with talent acquisition teams at companies like ${c.name}, where ${pain} tends to take more time than it should.`,
     "",
     `${cs.client} had a similar setup and got to ${metric.value} ${metric.label} with ${BRAND.name}.`,
     pageUrl ? `\nI put together a short page with the details for ${c.name}: ${pageUrl}\n` : "",
@@ -88,7 +88,7 @@ function rulesDrafts(c: AgentCompany, r: Research | undefined, contact: { name: 
     .join("\n");
   return {
     email: { subject: `${cs.client}'s approach to ${pain}`.slice(0, 70), body },
-    linkedin_message: `Hi ${first ?? "there"}, I help finance teams at companies like ${c.name} with ${pain}. ${cs.client} got to ${metric.value} ${metric.label}. Happy to share how, if useful.`.slice(0, 280),
+    linkedin_message: `Hi ${first ?? "there"}, I help talent teams at companies like ${c.name} with ${pain}. ${cs.client} got to ${metric.value} ${metric.label}. Happy to share how, if useful.`.slice(0, 280),
   };
 }
 

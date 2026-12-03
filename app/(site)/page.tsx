@@ -2,18 +2,18 @@ import Link from "next/link";
 import { BRAND, CASE_STUDIES } from "@/lib/content";
 
 const STEPS = [
-  ["Capture", "Invoices from email, PDFs, paper and supplier portals land in one inbox."],
-  ["Match", "Line items are matched to purchase orders, receipts and contracts automatically."],
-  ["Approve", "Rules route each invoice to the right approver, in Slack, Teams or email."],
-  ["Pay", "Approved invoices sync to your ERP and go out on schedule."],
+  ["Open", "Every role, from every site and hiring manager, lands in one shared pipeline."],
+  ["Source", "Your careers page, job boards and specialist recruiters feed candidates into it."],
+  ["Decide", "Hiring managers review candidates and give feedback in Slack, Teams or email."],
+  ["Hire", "Offers go out fast, and new hires sync to your HRIS."],
 ];
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">Accounts payable automation</p>
-        <h1>Every invoice captured, matched, approved and paid.</h1>
+        <p className="eyebrow">Hiring platform for talent teams</p>
+        <h1>Every role opened, sourced, decided and filled.</h1>
         <p className="lede">{BRAND.oneLiner}</p>
         <div className="hero-actions">
           <Link href="/pricing" className="btn">See pricing</Link>

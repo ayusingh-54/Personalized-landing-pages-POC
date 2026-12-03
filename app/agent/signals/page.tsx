@@ -6,12 +6,12 @@ import { readAgent } from "@/lib/agent/store";
 import { ago } from "@/lib/agent/view";
 
 const SAMPLE = `${CSV_COLUMNS.join(",")}
-linkedin,${new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)},Ana Lopes,VP Finance,Granite Peak Foods,granitepeakfoods.example,,comment,post-sample-1,Kestrel Freight caught $1.2M in carrier billing errors
-linkedin,${new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)},Ana Lopes,VP Finance,Granite Peak Foods,granitepeakfoods.example,,like,post-sample-2,Video: matching an invoice in 4 seconds
-linkedin,${new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10)},Raj Iyer,Accounts Payable Manager,Granite Peak Foods,granitepeakfoods.example,,like,post-sample-1,Kestrel Freight caught $1.2M in carrier billing errors
-instagram,${new Date().toISOString().slice(0, 10)},granitepeak_finance,,Granite Peak Foods,granitepeakfoods.example,,comment,ig-post-1,Month-end close tips
-newsletter,${new Date().toISOString().slice(0, 10)},Ana Lopes,VP Finance,Granite Peak Foods,ana@granitepeakfoods.example,,click,nl-5,Pricing link
-linkedin,${new Date().toISOString().slice(0, 10)},Tom Reyes,Controller,Bluewater Cold Chain,,,comment,post-sample-3,Poll: how many approvals does one invoice need?`;
+linkedin,${new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)},Ana Lopes,VP People,Granite Peak Foods,granitepeakfoods.example,,comment,post-sample-1,Kestrel Freight now hires drivers in 7 days
+linkedin,${new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)},Ana Lopes,VP People,Granite Peak Foods,granitepeakfoods.example,,like,post-sample-2,Video: a hiring manager scorecard in 30 seconds
+linkedin,${new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10)},Raj Iyer,Talent Acquisition Manager,Granite Peak Foods,granitepeakfoods.example,,like,post-sample-1,Kestrel Freight now hires drivers in 7 days
+instagram,${new Date().toISOString().slice(0, 10)},granitepeak_careers,,Granite Peak Foods,granitepeakfoods.example,,comment,ig-post-1,Seasonal hiring tips
+newsletter,${new Date().toISOString().slice(0, 10)},Ana Lopes,VP People,Granite Peak Foods,ana@granitepeakfoods.example,,click,nl-5,Pricing link
+linkedin,${new Date().toISOString().slice(0, 10)},Tom Reyes,HR Director,Bluewater Cold Chain,,,comment,post-sample-3,Poll: how many interview rounds does one hire need?`;
 
 export default async function SignalsPage() {
   const db = await readAgent();

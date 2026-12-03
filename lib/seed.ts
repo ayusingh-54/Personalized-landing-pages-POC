@@ -88,38 +88,38 @@ const PREGENERATED: Record<string, PageContent> = {
   graco: {
     industry: "Manufacturing",
     companySummary: "Graco designs and manufactures fluid handling systems and components for industrial, construction and automotive markets.",
-    headline: "Graco, approve supplier invoices in days, not weeks",
+    headline: "Graco, fill skilled plant roles in weeks, not months",
     subheadline:
-      "Harlow Precision cut invoice cycle time from 11 days to 2 and captured $410K in early-payment discounts. Here's how the same approach could work for Graco's AP team.",
+      "Harlow Precision cut time to fill skilled roles from 62 days to 28 and lowered agency spend by 41%. Here's how the same approach could work for Graco's talent team.",
     painPoints: [
-      { title: "Three-way matching by hand", detail: "Tying each supplier invoice back to a purchase order and a goods receipt manually slows every approval." },
-      { title: "Discount windows closing", detail: "Long approval cycles mean early-payment discounts can expire before invoices are released." },
-      { title: "Invoices from many sites", detail: "Plants and entities that each receive invoices in their own formats make it hard to see what is waiting." },
+      { title: "Skilled roles that stay open", detail: "Technician and production roles can sit open for months while plants wait for the right people." },
+      { title: "Agency spend by site", detail: "When each plant uses its own agencies, fees add up and nobody sees the full picture." },
+      { title: "Hiring managers out of the loop", detail: "Feedback by phone and email slows decisions, and strong candidates accept other offers." },
     ],
     caseStudies: [
-      { id: "harlow-precision", whyRelevant: "A components manufacturer running high-volume PO matching across several plants. You read this story on an earlier visit." },
-      { id: "kitebase", whyRelevant: "Shows multi-entity, multi-currency AP in one system, relevant when invoices flow through more than one legal entity." },
+      { id: "harlow-precision", whyRelevant: "A components manufacturer hiring skilled staff across several plants. You read this story on an earlier visit." },
+      { id: "kitebase", whyRelevant: "Shows hiring across several countries in one workspace, relevant for a company hiring internationally." },
     ],
     selectionReason:
-      "Harlow Precision is the manufacturing case study and Graco already read it. Kitebase covers multi-entity, multi-currency AP, which suits a company operating internationally.",
+      "Harlow Precision is the manufacturing case study and Graco already read it. Kitebase covers multi-country hiring, which suits a company operating internationally.",
   },
   allbirds: {
     industry: "Retail",
     companySummary: "Allbirds makes footwear and apparel from natural materials, sold online and in its own retail stores.",
-    headline: "Allbirds, keep AP calm when volume peaks",
+    headline: "Allbirds, staff every store for the busy season",
     subheadline:
-      "Pantrygo Markets prevented $230K in duplicate payments and handled 40% more invoice volume with the same team. Here's what that could look like at Allbirds.",
+      "Pantrygo Markets made 1,500 seasonal hires in 6 weeks with 50% less recruiter time per hire. Here's what that could look like at Allbirds.",
     painPoints: [
-      { title: "Invoices from every channel", detail: "Suppliers, logistics partners and store locations each invoice differently, which makes duplicates easy to miss." },
-      { title: "Seasonal spikes", detail: "Launches and holiday trading bring bursts of invoices without extra AP headcount." },
-      { title: "Close pressure", detail: "Chasing approvals and missing invoices can push month-end close later than it should be." },
+      { title: "Hiring store by store", detail: "Store managers juggle hiring with running the store, which makes it hard to keep one view of every role." },
+      { title: "Seasonal spikes", detail: "Launches and holiday trading need many temporary hires in a few weeks." },
+      { title: "Slow time to offer", detail: "Hourly candidates take the first offer they get, so a slow process loses them." },
     ],
     caseStudies: [
-      { id: "pantrygo-markets", whyRelevant: "A multi-location retailer handling seasonal peaks and duplicate invoices. You read this one on a recent visit." },
-      { id: "kitebase", whyRelevant: "Multi-entity, multi-currency AP synced with the ERP, useful when you operate in more than one country. You read this one too." },
+      { id: "pantrygo-markets", whyRelevant: "A multi-store retailer handling seasonal hiring peaks. You read this one on a recent visit." },
+      { id: "kitebase", whyRelevant: "Hiring across several countries in one workspace, useful when you hire in more than one country. You read this one too." },
     ],
     selectionReason:
-      "Pantrygo Markets is the retail case study and Allbirds read it before a pricing visit. Kitebase was their most recent read and covers multi-entity AP.",
+      "Pantrygo Markets is the retail case study and Allbirds read it before a pricing visit. Kitebase was their most recent read and covers multi-country hiring.",
   },
 };
 

@@ -4,7 +4,7 @@ import "./buyer-finder.css";
 
 export const metadata: Metadata = {
   title: "Fernway",
-  description: "Accounts payable on autopilot",
+  description: "Hiring, together",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -6,57 +6,57 @@ import type { PageContent } from "./types";
 
 const COPY: Record<Industry | "Other", { headline: string; sub: string; pains: [string, string][] }> = {
   Manufacturing: {
-    headline: "{c}: match every supplier invoice without the paper chase",
-    sub: "Fernway matches supplier invoices to purchase orders and receipts automatically, so your AP team only touches the exceptions.",
+    headline: "{c}: fill skilled roles across every plant, faster",
+    sub: "Fernway puts your TA team, plant managers and specialist recruiters on one shared pipeline, so skilled roles stop sitting open.",
     pains: [
-      ["Manual three-way matching", "Checking each invoice against the purchase order and goods receipt by hand slows every approval."],
-      ["Missed early-payment discounts", "When approvals take weeks, supplier discount windows close before invoices are paid."],
-      ["Invoices arriving every which way", "PDFs, paper and supplier portals across sites make it hard to know what is waiting for approval."],
+      ["Skilled roles that stay open", "Machinist, technician and maintenance roles can take months to fill while production waits."],
+      ["Agency spend by plant", "When each site uses its own agencies, fees add up and nobody sees the full picture."],
+      ["Plant managers out of the loop", "Feedback by phone and email slows decisions, and good candidates accept other offers."],
     ],
   },
   Healthcare: {
-    headline: "{c}: one approval trail for every facility",
-    sub: "Fernway brings invoices from every location into one inbox, routes them by facility and spend category, and records who approved what.",
+    headline: "{c}: one hiring workspace for every site",
+    sub: "Fernway brings clinical hiring across every location into one workspace, with shared candidate profiles and compliance checks built in.",
     pains: [
-      ["Invoices scattered across locations", "Supply, equipment and contractor invoices land at different sites with no single view of what is owed."],
-      ["Approvals stuck in email", "Approvers juggle clinical work and finance requests, so invoices wait in inboxes."],
-      ["Audit pressure", "Reconstructing who approved a payment, and when, takes hours when the trail lives in email threads."],
+      ["Each site hiring on its own", "Candidates apply to several locations and get lost between them."],
+      ["Agency and temporary staffing costs", "Slow hiring for permanent clinical roles means paying for agency cover in the meantime."],
+      ["Compliance checks slowing offers", "Licence and background checks handled by hand add days to every hire."],
     ],
   },
   Retail: {
-    headline: "{c}: keep AP calm through every peak season",
-    sub: "Fernway captures vendor invoices at store level, catches duplicates before they are paid, and keeps month-end close on schedule.",
+    headline: "{c}: seasonal hiring without the scramble",
+    sub: "Fernway lets store managers post roles and shortlist from a phone, while the central TA team keeps one view of every store.",
     pains: [
-      ["Invoices handled store by store", "When vendors invoice individual locations, invoices get lost, delayed or keyed twice."],
-      ["Duplicate payments", "The same vendor invoice can arrive through several channels and slip through to payment."],
-      ["Seasonal volume spikes", "Peak trading periods bring a surge of invoices without a matching increase in AP headcount."],
+      ["Hiring store by store", "Store managers juggle hiring with running the store, often in spreadsheets."],
+      ["Seasonal peaks", "Hundreds of temporary roles need filling in a few weeks, every year."],
+      ["Slow time to offer", "Hourly candidates take the first offer they get, so a slow process loses them."],
     ],
   },
   Logistics: {
-    headline: "{c}: check every carrier invoice before the money leaves",
-    sub: "Fernway compares each carrier invoice line with the rate confirmation and proof of delivery, and flags discrepancies before payment.",
+    headline: "{c}: hire drivers before your competitors call them back",
+    sub: "Fernway gives drivers and warehouse candidates a mobile-first application and moves them through licence and background checks quickly.",
     pains: [
-      ["Accessorial charges that don't match", "Detention, lumper fees and fuel surcharges often differ from what was agreed on the rate confirmation."],
-      ["Manual freight audit", "Checking carrier invoices line by line ties up skilled people on repetitive work."],
-      ["Carrier payment disputes", "Errors caught after payment turn into slow back-and-forth with carriers."],
+      ["Applicants dropping out", "Long, paper-based processes lose drivers to whoever responds first."],
+      ["Constant frontline demand", "Driver and warehouse roles open again as soon as they are filled."],
+      ["Checks done by hand", "Licence and background checks tracked in email add days to each hire."],
     ],
   },
   Software: {
-    headline: "{c}: a faster close across every entity",
-    sub: "Fernway runs multi-entity, multi-currency AP in one place, synced with your ERP, with budget owners approving from Slack.",
+    headline: "{c}: scale hiring without scaling the recruiting team",
+    sub: "Fernway keeps roles, scorecards and offers in one workspace across every country, with hiring managers giving feedback from Slack.",
     pains: [
-      ["Spend spread across entities", "Subscriptions, contractors and cloud bills sit in different entities and currencies."],
-      ["Spreadsheet-driven AP", "Tracking invoices and approvals in spreadsheets doesn't keep up with a growing company."],
-      ["A slow month-end close", "Chasing approvals and missing invoices pushes the close out every month."],
+      ["Feedback scattered across tools", "Hiring manager feedback lives in Slack threads and spreadsheets, so decisions stall."],
+      ["Too many hiring tools", "Separate tools for sourcing, interviews and offers don't talk to each other."],
+      ["Growth targets", "Aggressive headcount plans put pressure on a small TA team."],
     ],
   },
   Other: {
-    headline: "{c}: accounts payable without the busywork",
-    sub: "Fernway captures every supplier invoice, matches it, routes it for approval and gets it paid, so your finance team can focus on control.",
+    headline: "{c}: hiring that moves as fast as your business",
+    sub: "Fernway brings every open role, hiring manager and specialist recruiter into one workspace, so roles get filled faster.",
     pains: [
-      ["Manual data entry", "Keying invoice details by hand is slow and error-prone."],
-      ["Approvals that stall", "Invoices wait in inboxes while approvers are busy with other work."],
-      ["Limited visibility", "It's hard to see what is owed, to whom, and when it will be paid."],
+      ["Roles that stay open", "Open roles cost the business every week they stay unfilled."],
+      ["Slow hiring manager feedback", "Candidates wait while feedback is chased by email."],
+      ["Limited visibility", "It's hard to see where every candidate is, across every role."],
     ],
   },
 };
@@ -86,7 +86,7 @@ export function guessIndustry(text: string): IndustryOrOther {
 const ADJACENT: Record<IndustryOrOther, Industry> = {
   Manufacturing: "Logistics",
   Logistics: "Manufacturing",
-  Healthcare: "Retail", // multi-location spend and approvals
+  Healthcare: "Retail", // multi-location hiring
   Retail: "Healthcare",
   Software: "Retail",
   Other: "Software",
@@ -107,7 +107,7 @@ export function rankCaseStudies(industry: IndustryOrOther, read: string[], text:
 
 function whyRelevant(cs: CaseStudy, industry: IndustryOrOther, read: boolean): string {
   const lead = read ? "You read this one already. " : "";
-  if (cs.industry === industry) return `${lead}${cs.client} is a ${industry.toLowerCase()} business that faced the same kind of AP workload.`;
+  if (cs.industry === industry) return `${lead}${cs.client} is a ${industry.toLowerCase()} business that faced the same kind of hiring challenge.`;
   return `${lead}${cs.client} shows how ${cs.tags[0]} and ${cs.tags[1]} were handled, which carries over to teams like yours.`;
 }
 

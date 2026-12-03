@@ -12,17 +12,17 @@ const DAY = 86_400_000;
 
 export function defaultSettings(): Settings {
   return {
-    business: { name: BRAND.name, website: baseUrl(), product: "Accounts payable automation software", valueProp: BRAND.oneLiner },
+    business: { name: BRAND.name, website: baseUrl(), product: "Hiring platform for talent acquisition teams", valueProp: BRAND.oneLiner },
     icp: {
       industries: ["Manufacturing", "Logistics", "Freight", "Distribution", "Healthcare", "Retail"],
       sizeMin: 200,
       sizeMax: 5000,
-      roles: ["CFO", "Chief Financial", "VP Finance", "Controller", "Finance Director", "Director of Finance", "Head of Finance", "Accounts Payable"],
+      roles: ["Chief People Officer", "VP People", "VP Talent", "Head of Talent Acquisition", "Director of Talent Acquisition", "Talent Acquisition", "HR Director", "Head of People", "Recruiting"],
       locations: ["North America", "UK"],
-      excludedIndustries: ["Education"],
+      excludedIndustries: ["Education", "Recruitment agency"],
       excluded: [
-        { domain: "payquill.example", reason: "Competitor" },
-        { domain: "ledgerlab.example", reason: "Consultancy (partner, not buyer)" },
+        { domain: "hireloop.example", reason: "Competitor" },
+        { domain: "stafflab.example", reason: "Recruitment agency (partner, not buyer)" },
         { domain: "kitebase.example", reason: "Existing customer" },
       ],
     },
@@ -97,13 +97,13 @@ export function addDemoData(db: AgentDB, now = Date.now()) {
     db.people.push({ id: `demo-${p.id}`, companyId: p.firmId ? idOf(p.firmId) : null, name: p.name, title: p.title, source: "demo seed (LinkedIn / newsletter)", confidence: 1, createdAt: created, demo: true });
   }
   // A person whose source only gave a company name: shown as an uncertain match.
-  db.people.push({ id: "demo-uncertain-1", companyId: null, companyName: "Corbel Industrial Inc.", possibleCompanyId: idOf("corbel"), name: "Wes Turner", title: "Plant Finance Lead", source: "demo seed (LinkedIn CSV, no domain)", confidence: 0.5, createdAt: created, demo: true });
+  db.people.push({ id: "demo-uncertain-1", companyId: null, companyName: "Corbel Industrial Inc.", possibleCompanyId: idOf("corbel"), name: "Wes Turner", title: "Plant HR Lead", source: "demo seed (LinkedIn CSV, no domain)", confidence: 0.5, createdAt: created, demo: true });
 
   const signals: Signal[] = [];
   for (const e of buildEngagementEvents(now)) {
     signals.push({ id: `demo-${e.id}`, companyId: e.firmId ? idOf(e.firmId) : null, personId: `demo-${e.personId}`, source: e.channel, type: TYPE_MAP[e.type], title: e.ref, dedupeKey: `demo|${e.id}`, at: e.at, createdAt: e.at, demo: true });
   }
-  signals.push({ id: "demo-unc-1", companyId: null, personId: "demo-uncertain-1", source: "linkedin", type: "linkedin_comment", title: "Kestrel Freight caught $1.2M in carrier billing errors", dedupeKey: "demo|unc-1", at: iso(now - 2 * DAY), createdAt: iso(now - 2 * DAY), demo: true });
+  signals.push({ id: "demo-unc-1", companyId: null, personId: "demo-uncertain-1", source: "linkedin", type: "linkedin_comment", title: "Kestrel Freight now hires drivers in 7 days, not 18", dedupeKey: "demo|unc-1", at: iso(now - 2 * DAY), createdAt: iso(now - 2 * DAY), demo: true });
 
   for (const [firm, sessions] of WEB) {
     const vid = `demo-v-${firm}`;

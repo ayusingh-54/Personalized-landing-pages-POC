@@ -2,7 +2,7 @@
 
 A working demo of the full loop. A B2B company's website spots visitors who are close to buying. When a company crosses the intent threshold, the app builds a landing page for that company, checks every claim on it against the case study library, and alerts the owner, who sends the link to the prospect.
 
-The demo business is **Fernway**, a fictional accounts payable automation company. Its site has a home page, pricing, and 5 case studies covering manufacturing, healthcare, retail, logistics and software.
+The demo business is **Fernway**, a fictional hiring platform for talent acquisition teams. Its site has a home page, pricing, and 5 case studies covering manufacturing, healthcare, retail, logistics and software.
 
 ## Run it
 

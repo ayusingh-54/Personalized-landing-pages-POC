@@ -75,7 +75,7 @@ export default function Dashboard() {
   };
   const pageUrl = (slug: string) => `${location.origin}/for/${slug}`;
   const emailDraft = (c: Co) =>
-    `Subject: ${c.name} + ${BRAND.name}\n\nHi,\n\nI put together a short page on how finance teams like yours at ${c.name} are taking the manual work out of accounts payable, with two customer stories that look closest to your setup:\n\n${pageUrl(c.pageSlug!)}\n\nIf it's useful, you can grab 20 minutes with me straight from the page.\n\nBest,\n${BRAND.salesContact.name}`;
+    `Subject: ${c.name} + ${BRAND.name}\n\nHi,\n\nI put together a short page on how talent teams like yours at ${c.name} are filling roles faster, with two customer stories that look closest to your setup:\n\n${pageUrl(c.pageSlug!)}\n\nIf it's useful, you can grab 20 minutes with me straight from the page.\n\nBest,\n${BRAND.salesContact.name}`;
 
   const simulate = async (c: Co, kind: "pricing" | "case" | "home") => {
     const path = kind === "pricing" ? "/pricing" : kind === "home" ? "/" : `/case-studies/${bestUnreadCaseStudy(c)}`;

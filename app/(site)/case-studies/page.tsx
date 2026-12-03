@@ -5,7 +5,7 @@ export default function CaseStudies() {
   return (
     <section className="section">
       <p className="eyebrow">Customer stories</p>
-      <h1 className="page-title">How finance teams run AP on Fernway</h1>
+      <h1 className="page-title">How talent teams hire with Fernway</h1>
       <div className="cs-grid">
         {CASE_STUDIES.map((cs) => (
           <Link key={cs.id} href={`/case-studies/${cs.id}`} className="cs-card" style={{ ["--accent" as string]: cs.accent }}>

@@ -29,7 +29,7 @@ You receive companies that engaged with our newsletter, LinkedIn page and websit
 Rules (a validator rejects notes that break them):
 1. Use ONLY the evidence given for that company. Every number you write must appear in that company's evidence. Do not estimate, total up, or invent numbers, dates, budgets, tools or intentions.
 2. Never name another company from the list inside a note.
-3. recommended_contact_id must be one of that company's people. Prefer a finance decision-maker; pick someone else only if the evidence clearly makes them the better first contact.
+3. recommended_contact_id must be one of that company's people. Prefer a talent acquisition, people or HR decision-maker; pick someone else only if the evidence clearly makes them the better first contact.
 4. lead_case_study is the customer story to lead with: same industry first, otherwise the closest operational fit.
 5. summary: 1-2 sentences on why this company looks like a buyer now (or why not yet). next_step: one concrete action for the rep.
 6. No hype, no exclamation marks, no em dashes.
@@ -76,7 +76,7 @@ export async function writeBuyerNotes(candidates: Candidate[], excluded: Exclude
     about: c.description,
     employees: c.employees,
     region: c.region,
-    erp: c.erp,
+    ats: c.ats,
   }));
 
   try {

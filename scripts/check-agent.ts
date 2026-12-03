@@ -87,8 +87,8 @@ newsletter,2026-11-30,Pat Kim,AP Manager,Other Co,pat@otherco.com,,click,nl-1`;
 // ---- demo data and exclusions ----
 {
   const db = buildAgentSeed();
-  const payquill = db.companies.find((c) => c.domain === "payquill.example")!;
-  expect("competitor is excluded however engaged", scoreCompany(payquill, db.signals, db.people, db.settings).category === "Excluded");
+  const competitor = db.companies.find((c) => c.domain === "hireloop.example")!;
+  expect("competitor is excluded however engaged", scoreCompany(competitor, db.signals, db.people, db.settings).category === "Excluded");
   const corbel = db.companies.find((c) => c.domain === "corbelindustrial.example")!;
   expect("Corbel Industrial is high intent in the demo", scoreCompany(corbel, db.signals, db.people, db.settings).category === "High");
   removeDemoData(db);
@@ -99,13 +99,13 @@ newsletter,2026-11-30,Pat Kim,AP Manager,Other Co,pat@otherco.com,,click,nl-1`;
 
 // ---- research validation ----
 {
-  const people = [{ id: "p1", companyId: "c", name: "Dana Kowalski", title: "Controller", source: "x", confidence: 1, createdAt: "" }];
+  const people = [{ id: "p1", companyId: "c", name: "Dana Kowalski", title: "Head of Talent Acquisition", source: "x", confidence: 1, createdAt: "" }];
   const good = {
     company_summary: "Corbel makes pumps and valves across four plants.",
     industry: "Manufacturing",
-    likely_pain_points: ["Invoice matching may be manual", "Approvals may be slow", "Plants may use different processes"],
-    business_opportunities: ["Automate three-way matching"],
-    recommended_person: { known_person_id: "p1", name: "Dana Kowalski", designation: "Controller", profile_url: "", confidence: "high" as const, basis: "engaged_with_us" as const },
+    likely_pain_points: ["Skilled roles may stay open for months", "Hiring manager feedback may be slow", "Plants may use different agencies"],
+    business_opportunities: ["One shared hiring pipeline across plants"],
+    recommended_person: { known_person_id: "p1", name: "Dana Kowalski", designation: "Head of Talent Acquisition", profile_url: "", confidence: "high" as const, basis: "engaged_with_us" as const },
     why_now: "Pricing was viewed 2 times this week and 3 people are engaging.",
     recommended_case_study: "harlow-precision",
     priority: "high" as const,
@@ -122,15 +122,15 @@ newsletter,2026-11-30,Pat Kim,AP Manager,Other Co,pat@otherco.com,,click,nl-1`;
 // ---- outreach checks ----
 {
   const ctx = { caseStudyId: "harlow-precision", contactName: "Dana Kowalski", otherNames: ["Bluewater Cold Chain"], companyName: "Corbel Industrial", kind: "email" as const };
-  const body = "Hi Dana,\n\nFinance teams at plants like Corbel Industrial often match invoices by hand. Harlow Precision went from 11 → 2 days invoice cycle time.\n\nWould a 20-minute call help?\n\nJordan";
-  const ok = checkOutreach({ subject: "Invoice matching at Corbel", body }, ctx);
+  const body = "Hi Dana,\n\nTalent teams at plants like Corbel Industrial often wait months to fill skilled roles. Harlow Precision went from 62 → 28 days time to fill skilled roles.\n\nWould a 20-minute call help?\n\nJordan";
+  const ok = checkOutreach({ subject: "Skilled hiring at Corbel", body }, ctx);
   expect("grounded email passes", ok.every((c) => c.ok), ok.filter((c) => !c.ok).map((c) => c.detail).join("; "));
   const fails = (name: string, b: string, kind: "email" | "linkedin" = "email") => {
     const r = checkOutreach({ subject: "Hi", body: b }, { ...ctx, kind });
     expect(`outreach check rejects ${name}`, r.some((c) => !c.ok));
   };
-  fails("mentioning website visits", body.replace("Finance teams", "I noticed you visited our pricing page. Finance teams"));
-  fails("an invented figure", body.replace("11 → 2 days", "a 64% saving"));
+  fails("mentioning website visits", body.replace("Talent teams", "I noticed you visited our pricing page. Talent teams"));
+  fails("an invented figure", body.replace("62 → 28 days", "a 64% saving"));
   fails("another case study client", body + "\nKestrel Freight did the same.");
   fails("another prospect", body + "\nBluewater Cold Chain is also looking.");
   fails("the wrong first name", body.replace("Hi Dana", "Hi Marcus"));

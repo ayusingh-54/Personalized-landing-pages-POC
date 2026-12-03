@@ -60,7 +60,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
       </header>
 
       <section className="lp-hero">
-        <p className="eyebrow">For the {e.name} finance team</p>
+        <p className="eyebrow">For the {e.name} talent team</p>
         <h1>{c.headline}</h1>
         <p className="lede">{c.subheadline}</p>
         <div className="hero-actions">
@@ -70,7 +70,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
       </section>
 
       <section className="lp-section">
-        <h2>Where AP tends to get stuck for {industryLabel}teams like yours</h2>
+        <h2>Where hiring tends to get stuck for {industryLabel}teams like yours</h2>
         <div className="pains">
           {c.painPoints.map((p, i) => (
             <div key={p.title} className="pain">
@@ -122,7 +122,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
         <div>
           <h2>See what this would look like at {e.name}</h2>
           <p className="lede">
-            A 20-minute call with {BRAND.salesContact.name}, {BRAND.salesContact.title}. We'll walk through how {e.name}'s invoices flow today and where
+            A 20-minute call with {BRAND.salesContact.name}, {BRAND.salesContact.title}. We'll walk through how {e.name} hires today and where
             the approach from these stories fits.
           </p>
         </div>

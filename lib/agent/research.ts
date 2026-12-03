@@ -96,7 +96,7 @@ Rules:
 1. Facts about the company come ONLY from the numbered source pages. If the sources say little, say little. Never invent size, revenue, tools, news or plans. Any figure you write must appear in a source page or in our internal signals.
 2. research_sources lists only source ids you actually used (S1, S2, ... or INTERNAL for our own signals).
 3. likely_pain_points are hypotheses for a company like this, framed as "likely" or "may". No figures.
-4. recommended_person: prefer someone from known_people (people already engaging with us), favouring finance decision-makers. Otherwise you may pick a leader named on a source page (basis team_page) with lower confidence. If nobody fits, set name to "" and basis to none.
+4. recommended_person: prefer someone from known_people (people already engaging with us), favouring talent acquisition, people and HR decision-makers. Otherwise you may pick a leader named on a source page (basis team_page) with lower confidence. If nobody fits, set name to "" and basis to none.
 5. why_now explains the timing from our internal signals only. Website visits are known at COMPANY level: never say a named person visited our website, pricing page or any page, unless that person is listed in identified_visitors.
 6. No hype, no superlatives, no exclamation marks, no em dashes.`;
 

@@ -27,7 +27,7 @@ const Output = z.object({
     .describe("One note per selected case study, same order as case_study_ids."),
 });
 
-const SYSTEM = `You write personalised landing page copy for ${BRAND.name}, a B2B accounts payable automation company (${BRAND.oneLiner}).
+const SYSTEM = `You write personalised landing page copy for ${BRAND.name}, a B2B hiring platform for talent acquisition teams (${BRAND.oneLiner}).
 
 You fill slots in a fixed page template for one prospect company that has shown buying intent on our website. The page will be sent by a salesperson to that prospect.
 

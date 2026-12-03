@@ -1,11 +1,12 @@
-// The demo business ("Fernway") and its case study library.
+// The demo business ("Fernway", fictional) and its case study library.
+// Fernway is a generic hiring platform for talent acquisition teams.
 // This file is the ONLY source of facts the page writer may use.
 
 export const BRAND = {
   name: "Fernway",
-  tagline: "Accounts payable on autopilot",
+  tagline: "Hiring, together",
   oneLiner:
-    "Fernway captures every supplier invoice, matches it, routes it for approval and gets it paid, so finance teams stop keying data and start controlling spend.",
+    "Fernway brings every open role, hiring manager and specialist recruiter into one workspace, so talent acquisition teams fill roles faster and spend less on agencies.",
   salesContact: { name: "Jordan Lee", title: "Account Executive", email: "jordan@fernway.example" },
 };
 
@@ -38,20 +39,20 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Manufacturing",
     clientDescription: "A mid-sized maker of precision machined components with 3 plants in the US Midwest.",
     challenge:
-      "9,000 supplier invoices a month arrived as PDFs and paper, and every one needed a manual three-way match against purchase orders and goods receipts. Approval took 11 days on average, so early-payment discounts were routinely missed.",
+      "Around 40 machinist and maintenance roles were open at any time across 3 plants. Each plant used its own agencies at 20% fees, and skilled roles took 62 days to fill.",
     solution:
-      "Fernway captures invoices from email and supplier portals, matches them to purchase orders and receipts in the ERP automatically, and routes only the exceptions to buyers.",
+      "Fernway gave the TA team and plant managers one shared pipeline for every role, and a vetted network of specialist manufacturing recruiters working to agreed fees.",
     results: [
-      { value: "11 → 2 days", label: "invoice cycle time" },
-      { value: "78%", label: "of invoices processed touch-free" },
-      { value: "$410K", label: "in early-payment discounts captured in year one" },
+      { value: "62 → 28 days", label: "time to fill skilled roles" },
+      { value: "41%", label: "lower agency spend" },
+      { value: "120", label: "skilled roles filled in year one" },
     ],
     quote: {
-      text: "Our AP team stopped chasing paper and started managing suppliers.",
+      text: "Plant managers finally see the same pipeline we do, and good candidates stopped slipping through.",
       person: "Dana Whitfield",
-      title: "Controller, Harlow Precision",
+      title: "Head of Talent Acquisition, Harlow Precision",
     },
-    tags: ["purchase orders", "three-way match", "ERP", "supplier invoices", "early-payment discounts", "multi-plant"],
+    tags: ["skilled trades", "multi-plant", "agency spend", "hiring managers", "time to fill", "specialist recruiters"],
     accent: "#B4572E",
   },
   {
@@ -60,20 +61,20 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Healthcare",
     clientDescription: "A regional network of 14 outpatient clinics and 2 surgical centres.",
     challenge:
-      "Invoices for medical supplies, equipment servicing and contractors arrived at 16 different locations. Approvals moved by email and took 16 days, and auditors flagged gaps in the approval trail.",
+      "Each of 16 sites hired nurses and clinical staff on its own. Candidates applied to several sites and were lost between them, and hiring a nurse took 45 days.",
     solution:
-      "One central invoice inbox, approval rules by facility and spend category, and a complete audit trail on every invoice.",
+      "One hiring workspace across all sites, shared candidate profiles, and licence checks built into every hiring stage.",
     results: [
-      { value: "16 → 3 days", label: "approval cycle" },
-      { value: "$14.20 → $3.10", label: "cost per invoice" },
-      { value: "Zero", label: "AP audit findings in the first annual audit after go-live" },
+      { value: "45 → 21 days", label: "time to hire nurses" },
+      { value: "$1.1M", label: "saved on agency staffing in year one" },
+      { value: "94%", label: "offer acceptance rate" },
     ],
     quote: {
-      text: "For the first time, I can show an auditor who approved what, and when, in seconds.",
+      text: "A nurse who applies to one clinic is now a candidate for all of them.",
       person: "Priya Raman",
-      title: "VP Finance, Meridale Health Network",
+      title: "VP People, Meridale Health Network",
     },
-    tags: ["multi-location", "approvals", "audit trail", "compliance", "decentralised spend"],
+    tags: ["multi-location", "clinical hiring", "agency staffing", "compliance checks", "candidate experience"],
     accent: "#2F6F6A",
   },
   {
@@ -82,20 +83,20 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Retail",
     clientDescription: "A grocery chain with 62 stores across 3 states.",
     challenge:
-      "Store managers received vendor invoices directly, peak seasons doubled invoice volume, and duplicate invoices regularly slipped through to payment.",
+      "Every holiday season the chain needed about 1,500 temporary hires across 62 stores, and store managers ran hiring from spreadsheets and paper forms.",
     solution:
-      "Store-level invoice capture from a phone, duplicate detection on every invoice, and a self-service portal where vendors check payment status.",
+      "Store-level job posting from a phone, shared shortlists between store managers and the central TA team, and one-click interview booking for candidates.",
     results: [
-      { value: "$230K", label: "in duplicate payments prevented in year one" },
-      { value: "9 → 4 days", label: "month-end close" },
-      { value: "40%", label: "more invoice volume handled with the same team" },
+      { value: "1,500", label: "seasonal hires in 6 weeks" },
+      { value: "9 → 3 days", label: "from application to offer" },
+      { value: "50%", label: "less recruiter time per hire" },
     ],
     quote: {
-      text: "Holiday season used to mean overtime for AP. This year it was a normal month.",
+      text: "Seasonal hiring used to take over our whole team. This year it was a normal month.",
       person: "Marcus Bell",
-      title: "Director of Accounting, Pantrygo Markets",
+      title: "Director of Talent Acquisition, Pantrygo Markets",
     },
-    tags: ["multi-store", "seasonal peaks", "duplicate payments", "vendor management", "month-end close"],
+    tags: ["multi-store", "seasonal hiring", "high volume", "store managers", "interview scheduling"],
     accent: "#8A6A1F",
   },
   {
@@ -104,42 +105,42 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Logistics",
     clientDescription: "An asset-light freight brokerage and 3PL moving 4,000 loads a week.",
     challenge:
-      "Carrier invoices carried accessorial charges such as detention, lumper fees and fuel surcharges that didn't match the rate confirmation. Checking them by hand took a team of 5 people full time.",
+      "Kestrel needed around 300 drivers and warehouse staff a year. Most applicants dropped out during a slow, paper-based process, and hiring a driver took 18 days.",
     solution:
-      "Fernway reads each carrier invoice, compares every line with the rate confirmation and proof of delivery, and flags discrepancies before anything is paid.",
+      "Mobile-first applications, automatic licence and background-check steps, and specialist logistics recruiters sharing one pipeline with the operations team.",
     results: [
-      { value: "$1.2M", label: "in billing discrepancies caught in year one" },
-      { value: "3x", label: "faster carrier invoice processing" },
-      { value: "60%", label: "fewer carrier payment disputes" },
+      { value: "18 → 7 days", label: "time to hire drivers" },
+      { value: "3x", label: "more qualified driver applicants" },
+      { value: "60%", label: "fewer applicants dropping out" },
     ],
     quote: {
-      text: "We were paying for detention that never happened. Now we catch it before the money leaves.",
+      text: "We were losing good drivers to whoever called them back first. Now that's us.",
       person: "Elena Ortiz",
-      title: "CFO, Kestrel Freight",
+      title: "VP People, Kestrel Freight",
     },
-    tags: ["carrier invoices", "accessorial charges", "rate confirmations", "freight audit", "high volume"],
+    tags: ["driver hiring", "high volume", "frontline roles", "candidate drop-off", "background checks"],
     accent: "#3B5B8C",
   },
   {
     id: "kitebase",
     client: "Kitebase",
     industry: "Software",
-    clientDescription: "A Series C B2B software company with 6 legal entities in 4 countries.",
+    clientDescription: "A Series C B2B software company with teams in 4 countries.",
     challenge:
-      "Fast growth meant SaaS subscriptions, contractors and cloud bills spread across entities and currencies, all tracked in spreadsheets. Month-end close took 12 days.",
+      "Kitebase planned to grow from 300 to 700 people in 18 months. Hiring managers gave feedback in Slack threads and spreadsheets, and three different hiring tools didn't talk to each other.",
     solution:
-      "Multi-entity, multi-currency AP in one place, synced with the ERP, with budget owners approving spend straight from Slack.",
+      "One workspace for roles, scorecards and offers across every country, with hiring managers reviewing candidates and giving feedback straight from Slack.",
     results: [
-      { value: "12 → 5 days", label: "month-end close" },
-      { value: "3", label: "separate AP and approval tools replaced" },
+      { value: "400", label: "hires in 18 months" },
+      { value: "3", label: "separate hiring tools replaced" },
       { value: "6 weeks", label: "from kickoff to live" },
     ],
     quote: {
-      text: "We doubled headcount and didn't add a single person to AP.",
+      text: "We doubled headcount without doubling the recruiting team.",
       person: "Sam Okafor",
-      title: "Head of Finance Operations, Kitebase",
+      title: "Head of Talent Acquisition, Kitebase",
     },
-    tags: ["multi-entity", "multi-currency", "SaaS spend", "fast growth", "Slack approvals"],
+    tags: ["fast growth", "multi-country", "hiring managers", "Slack feedback", "tool consolidation"],
     accent: "#6B4C9A",
   },
 ];
@@ -149,24 +150,24 @@ export const caseStudyById = (id: string) => CASE_STUDIES.find((c) => c.id === i
 export const PRICING = [
   {
     name: "Starter",
-    price: "$1,200",
+    price: "$900",
     period: "/month",
-    blurb: "For teams processing up to 1,000 invoices a month.",
-    features: ["Email and PDF invoice capture", "Two-step approvals", "QuickBooks and Xero sync", "Vendor payment status emails"],
+    blurb: "For teams with up to 10 open roles at a time.",
+    features: ["Shared hiring pipeline", "Hiring manager scorecards", "Careers page and job board posting", "Interview scheduling"],
   },
   {
     name: "Growth",
-    price: "$3,400",
+    price: "$2,400",
     period: "/month",
-    blurb: "For teams processing up to 5,000 invoices a month.",
-    features: ["Everything in Starter", "PO and receipt matching", "Duplicate detection", "NetSuite, Sage Intacct and SAP Business One sync", "Slack and Teams approvals"],
+    blurb: "For teams with up to 50 open roles at a time.",
+    features: ["Everything in Starter", "Specialist recruiter network", "Multi-location hiring", "Slack and Teams feedback", "HRIS sync"],
     featured: true,
   },
   {
     name: "Enterprise",
     price: "Custom",
     period: "",
-    blurb: "For multi-entity and high-volume finance teams.",
-    features: ["Everything in Growth", "Multi-entity and multi-currency", "Carrier and freight invoice audit", "Dedicated implementation lead", "SSO and audit exports"],
+    blurb: "For high-volume and multi-country hiring.",
+    features: ["Everything in Growth", "High-volume and seasonal hiring", "Compliance and background-check steps", "Dedicated implementation lead", "SSO and audit exports"],
   },
 ];

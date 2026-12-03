@@ -24,7 +24,7 @@ export function Booking({ slug, slots, rep, company, existing }: { slug: string;
       <div className="booking booked">
         <p className="booked-mark">✓</p>
         <h3>You're booked for {booked}</h3>
-        <p>{rep} will send a calendar invite shortly. We'll come prepared with the stories above and questions about how {company} runs AP today.</p>
+        <p>{rep} will send a calendar invite shortly. We'll come prepared with the stories above and questions about how {company} hires today.</p>
       </div>
     );
 

@@ -4,7 +4,7 @@ export default function Pricing() {
   return (
     <section className="section">
       <p className="eyebrow">Pricing</p>
-      <h1 className="page-title">Priced by invoice volume, not by seat</h1>
+      <h1 className="page-title">Priced by open roles, not by seat</h1>
       <div className="pricing">
         {PRICING.map((p) => (
           <div key={p.name} className={`plan ${p.featured ? "plan-featured" : ""}`}>

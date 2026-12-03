@@ -328,7 +328,7 @@ function BuyerCard({
             <span className={`bf-tier ${TIER_CLS[c.tier]}`}>{c.tier}</span>
           </div>
           <span className="muted">
-            {c.industry} · {c.employees.toLocaleString("en-US")} employees · {c.region} · {c.erp}
+            {c.industry} · {c.employees.toLocaleString("en-US")} employees · {c.region} · {c.ats}
           </span>
         </div>
         <div className="bf-scores">

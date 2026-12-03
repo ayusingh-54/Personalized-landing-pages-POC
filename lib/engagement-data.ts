@@ -12,7 +12,7 @@ export interface Firm {
   industry: string; // free text, mapped onto our industries by the ICP
   employees: number;
   region: Region;
-  erp: string;
+  ats: string; // current hiring system (ATS or HRIS)
   description: string;
   flags?: ("competitor" | "agency" | "customer")[];
 }
@@ -46,12 +46,12 @@ export interface EngagementEvent {
 }
 
 export const NEWSLETTER_ISSUES = [
-  { id: "nl-1", title: "The real cost of a manual invoice", daysAgo: 40 },
-  { id: "nl-2", title: "Three-way matching without the spreadsheet", daysAgo: 33 },
-  { id: "nl-3", title: "What auditors ask AP teams first", daysAgo: 26 },
-  { id: "nl-4", title: "Duplicate payments: where they hide", daysAgo: 19 },
-  { id: "nl-5", title: "New: Fernway pricing by invoice volume", daysAgo: 12 },
-  { id: "nl-6", title: "Carrier invoices and the detention problem", daysAgo: 5 },
+  { id: "nl-1", title: "The real cost of an unfilled role", daysAgo: 40 },
+  { id: "nl-2", title: "Getting hiring managers to give feedback on time", daysAgo: 33 },
+  { id: "nl-3", title: "Agency fees: what TA leaders are paying in 2026", daysAgo: 26 },
+  { id: "nl-4", title: "Why candidates drop out (and when)", daysAgo: 19 },
+  { id: "nl-5", title: "New: Fernway pricing by open roles", daysAgo: 12 },
+  { id: "nl-6", title: "Hiring drivers before your competitors call them back", daysAgo: 5 },
 ];
 
 const LINKS = {
@@ -62,31 +62,31 @@ const LINKS = {
 };
 
 export const LINKEDIN_POSTS = [
-  { id: "li-1", title: "Harlow Precision cut invoice cycle time from 11 days to 2", daysAgo: 38 },
-  { id: "li-2", title: "Poll: how many approvals does one invoice need?", daysAgo: 31 },
-  { id: "li-3", title: "Month-end close in 5 days: the Kitebase story", daysAgo: 24 },
-  { id: "li-4", title: "Video: matching an invoice in 4 seconds", daysAgo: 17 },
-  { id: "li-5", title: "We're hiring an AP solutions engineer", daysAgo: 10 },
-  { id: "li-6", title: "Kestrel Freight caught $1.2M in carrier billing errors", daysAgo: 3 },
+  { id: "li-1", title: "Harlow Precision cut time to fill from 62 days to 28", daysAgo: 38 },
+  { id: "li-2", title: "Poll: how many interview rounds does one hire need?", daysAgo: 31 },
+  { id: "li-3", title: "400 hires in 18 months: the Kitebase story", daysAgo: 24 },
+  { id: "li-4", title: "Video: a hiring manager scorecard in 30 seconds", daysAgo: 17 },
+  { id: "li-5", title: "We're hiring a TA solutions consultant", daysAgo: 10 },
+  { id: "li-6", title: "Kestrel Freight now hires drivers in 7 days, not 18", daysAgo: 3 },
 ];
 
 export const FIRMS: Firm[] = [
-  { id: "corbel", name: "Corbel Industrial", domain: "corbelindustrial.example", industry: "Industrial manufacturing", employees: 1200, region: "North America", erp: "SAP S/4HANA", description: "Corbel Industrial makes pumps, valves and flow-control parts across four plants." },
-  { id: "bluewater", name: "Bluewater Cold Chain", domain: "bluewatercold.example", industry: "Logistics", employees: 850, region: "North America", erp: "NetSuite", description: "Bluewater Cold Chain runs temperature-controlled freight and warehousing for food brands." },
-  { id: "ridgeline", name: "Ridgeline Orthopedic Partners", domain: "ridgelineortho.example", industry: "Healthcare", employees: 640, region: "North America", erp: "Sage Intacct", description: "Ridgeline Orthopedic Partners operates 11 orthopedic clinics and a surgery centre." },
-  { id: "marlow", name: "Marlow & Finch Home", domain: "marlowfinch.example", industry: "Retail", employees: 2300, region: "North America", erp: "Microsoft Dynamics 365", description: "Marlow & Finch Home is a home goods retailer with 48 stores and an online shop." },
-  { id: "tessellate", name: "Tessellate Software", domain: "tessellate.example", industry: "Software", employees: 380, region: "North America", erp: "NetSuite", description: "Tessellate Software builds scheduling software for field service teams." },
-  { id: "helix", name: "Helix Distribution", domain: "helixdistribution.example", industry: "Wholesale distribution and logistics", employees: 1500, region: "North America", erp: "SAP Business One", description: "Helix Distribution supplies electrical parts to contractors from 9 warehouses." },
-  { id: "ostara", name: "Ostara Foods", domain: "ostarafoods.example", industry: "Food manufacturing", employees: 420, region: "UK & Europe", erp: "Sage 200", description: "Ostara Foods produces chilled ready meals for UK supermarkets." },
-  { id: "pinecrest", name: "Pinecrest Senior Living", domain: "pinecrestliving.example", industry: "Healthcare", employees: 3100, region: "North America", erp: "Microsoft Dynamics 365", description: "Pinecrest Senior Living runs 22 assisted-living communities." },
-  { id: "arbor", name: "Arbor Dental Group", domain: "arbordental.example", industry: "Healthcare", employees: 210, region: "North America", erp: "QuickBooks Online", description: "Arbor Dental Group is a network of 15 dental practices." },
-  { id: "halcyon", name: "Halcyon Freight Systems", domain: "halcyonfreight.example", industry: "Logistics", employees: 6500, region: "UK & Europe", erp: "SAP S/4HANA", description: "Halcyon Freight Systems is a road freight and customs broker operating across Europe." },
-  { id: "vantage", name: "Vantage Robotics", domain: "vantagerobotics.example", industry: "Manufacturing", employees: 90, region: "North America", erp: "QuickBooks Online", description: "Vantage Robotics builds small warehouse robots." },
-  { id: "nimbus", name: "Nimbus Learning", domain: "nimbuslearning.example", industry: "Education", employees: 300, region: "APAC", erp: "Xero", description: "Nimbus Learning runs online tutoring programs." },
-  { id: "crumb", name: "Crumb & Co Bakery", domain: "crumbandco.example", industry: "Retail", employees: 14, region: "North America", erp: "QuickBooks Online", description: "Crumb & Co is a two-location neighbourhood bakery." },
-  { id: "ledgerlab", name: "Ledgerlab Advisory", domain: "ledgerlab.example", industry: "Finance consulting", employees: 60, region: "North America", erp: "Xero", description: "Ledgerlab Advisory is a finance transformation consultancy.", flags: ["agency"] },
-  { id: "payquill", name: "Payquill", domain: "payquill.example", industry: "Software", employees: 240, region: "North America", erp: "NetSuite", description: "Payquill sells accounts payable automation software.", flags: ["competitor"] },
-  { id: "kitebase", name: "Kitebase", domain: "kitebase.example", industry: "Software", employees: 700, region: "North America", erp: "NetSuite", description: "Kitebase is a B2B software company and an existing Fernway customer.", flags: ["customer"] },
+  { id: "corbel", name: "Corbel Industrial", domain: "corbelindustrial.example", industry: "Industrial manufacturing", employees: 1200, region: "North America", ats: "SAP SuccessFactors", description: "Corbel Industrial makes pumps, valves and flow-control parts across four plants." },
+  { id: "bluewater", name: "Bluewater Cold Chain", domain: "bluewatercold.example", industry: "Logistics", employees: 850, region: "North America", ats: "Workday", description: "Bluewater Cold Chain runs temperature-controlled freight and warehousing for food brands." },
+  { id: "ridgeline", name: "Ridgeline Orthopedic Partners", domain: "ridgelineortho.example", industry: "Healthcare", employees: 640, region: "North America", ats: "iCIMS", description: "Ridgeline Orthopedic Partners operates 11 orthopedic clinics and a surgery centre." },
+  { id: "marlow", name: "Marlow & Finch Home", domain: "marlowfinch.example", industry: "Retail", employees: 2300, region: "North America", ats: "UKG Pro", description: "Marlow & Finch Home is a home goods retailer with 48 stores and an online shop." },
+  { id: "tessellate", name: "Tessellate Software", domain: "tessellate.example", industry: "Software", employees: 380, region: "North America", ats: "Workday", description: "Tessellate Software builds scheduling software for field service teams." },
+  { id: "helix", name: "Helix Distribution", domain: "helixdistribution.example", industry: "Wholesale distribution and logistics", employees: 1500, region: "North America", ats: "Spreadsheets and email", description: "Helix Distribution supplies electrical parts to contractors from 9 warehouses." },
+  { id: "ostara", name: "Ostara Foods", domain: "ostarafoods.example", industry: "Food manufacturing", employees: 420, region: "UK & Europe", ats: "BambooHR", description: "Ostara Foods produces chilled ready meals for UK supermarkets." },
+  { id: "pinecrest", name: "Pinecrest Senior Living", domain: "pinecrestliving.example", industry: "Healthcare", employees: 3100, region: "North America", ats: "UKG Pro", description: "Pinecrest Senior Living runs 22 assisted-living communities." },
+  { id: "arbor", name: "Arbor Dental Group", domain: "arbordental.example", industry: "Healthcare", employees: 210, region: "North America", ats: "Spreadsheets and email", description: "Arbor Dental Group is a network of 15 dental practices." },
+  { id: "halcyon", name: "Halcyon Freight Systems", domain: "halcyonfreight.example", industry: "Logistics", employees: 6500, region: "UK & Europe", ats: "SAP SuccessFactors", description: "Halcyon Freight Systems is a road freight and customs broker operating across Europe." },
+  { id: "vantage", name: "Vantage Robotics", domain: "vantagerobotics.example", industry: "Manufacturing", employees: 90, region: "North America", ats: "Spreadsheets and email", description: "Vantage Robotics builds small warehouse robots." },
+  { id: "nimbus", name: "Nimbus Learning", domain: "nimbuslearning.example", industry: "Education", employees: 300, region: "APAC", ats: "BambooHR", description: "Nimbus Learning runs online tutoring programs." },
+  { id: "crumb", name: "Crumb & Co Bakery", domain: "crumbandco.example", industry: "Retail", employees: 14, region: "North America", ats: "Spreadsheets and email", description: "Crumb & Co is a two-location neighbourhood bakery." },
+  { id: "ledgerlab", name: "Stafflab Recruitment", domain: "stafflab.example", industry: "Recruitment agency", employees: 60, region: "North America", ats: "BambooHR", description: "Stafflab Recruitment is a recruitment agency placing finance and operations staff.", flags: ["agency"] },
+  { id: "payquill", name: "Hireloop", domain: "hireloop.example", industry: "Software", employees: 240, region: "North America", ats: "Workday", description: "Hireloop sells applicant tracking software.", flags: ["competitor"] },
+  { id: "kitebase", name: "Kitebase", domain: "kitebase.example", industry: "Software", employees: 700, region: "North America", ats: "Workday", description: "Kitebase is a B2B software company and an existing Fernway customer.", flags: ["customer"] },
 ];
 
 type Spec = {
@@ -106,47 +106,47 @@ const p = (id: string, name: string, title: string, firmId: string | null): Pers
 
 const SPECS: Spec[] = [
   // Corbel: buying committee forming, pricing clicks, recent
-  { person: p("corbel-1", "Dana Kowalski", "Controller", "corbel"), opens: 6, clicks: ["pricing", "pricing", "case-study"], visits: 3, likes: 2, lastDaysAgo: 2 },
-  { person: p("corbel-2", "Marcus Lee", "CFO", "corbel"), opens: 3, visits: 4, likes: 1, lastDaysAgo: 4 },
-  { person: p("corbel-3", "Priya Shah", "Accounts Payable Manager", "corbel"), opens: 5, clicks: ["product"], comments: 2, likes: 3, follows: 1, lastDaysAgo: 3 },
-  // Bluewater: logistics, reacting to carrier content, reply
-  { person: p("bluewater-1", "Elliot Grant", "VP Finance", "bluewater"), opens: 5, clicks: ["case-study", "pricing"], replies: 1, visits: 2, lastDaysAgo: 1 },
-  { person: p("bluewater-2", "Hannah Ruiz", "AP Supervisor", "bluewater"), opens: 4, likes: 3, comments: 1, reposts: 1, lastDaysAgo: 3 },
+  { person: p("corbel-1", "Dana Kowalski", "Head of Talent Acquisition", "corbel"), opens: 6, clicks: ["pricing", "pricing", "case-study"], visits: 3, likes: 2, lastDaysAgo: 2 },
+  { person: p("corbel-2", "Marcus Lee", "Chief People Officer", "corbel"), opens: 3, visits: 4, likes: 1, lastDaysAgo: 4 },
+  { person: p("corbel-3", "Priya Shah", "Recruiter", "corbel"), opens: 5, clicks: ["product"], comments: 2, likes: 3, follows: 1, lastDaysAgo: 3 },
+  // Bluewater: logistics, reacting to driver-hiring content, reply
+  { person: p("bluewater-1", "Elliot Grant", "VP People", "bluewater"), opens: 5, clicks: ["case-study", "pricing"], replies: 1, visits: 2, lastDaysAgo: 1 },
+  { person: p("bluewater-2", "Hannah Ruiz", "Talent Acquisition Partner", "bluewater"), opens: 4, likes: 3, comments: 1, reposts: 1, lastDaysAgo: 3 },
   // Ridgeline: healthcare, steady
-  { person: p("ridgeline-1", "Dr. Omar Haddad", "Chief Financial Officer", "ridgeline"), opens: 4, clicks: ["case-study"], visits: 2, lastDaysAgo: 6 },
-  { person: p("ridgeline-2", "Leah Morgan", "Finance Manager", "ridgeline"), opens: 5, likes: 2, follows: 1, lastDaysAgo: 8 },
+  { person: p("ridgeline-1", "Dr. Omar Haddad", "Chief Operating Officer", "ridgeline"), opens: 4, clicks: ["case-study"], visits: 2, lastDaysAgo: 6 },
+  { person: p("ridgeline-2", "Leah Morgan", "HR Manager", "ridgeline"), opens: 5, likes: 2, follows: 1, lastDaysAgo: 8 },
   // Marlow & Finch: retail, mostly LinkedIn
-  { person: p("marlow-1", "Grace Whitaker", "Director of Finance", "marlow"), likes: 4, comments: 2, visits: 3, follows: 1, lastDaysAgo: 5 },
-  { person: p("marlow-2", "Tom Becker", "Accountant", "marlow"), opens: 3, lastDaysAgo: 12 },
+  { person: p("marlow-1", "Grace Whitaker", "Director of Talent Acquisition", "marlow"), likes: 4, comments: 2, visits: 3, follows: 1, lastDaysAgo: 5 },
+  { person: p("marlow-2", "Tom Becker", "HR Coordinator", "marlow"), opens: 3, lastDaysAgo: 12 },
   // Tessellate: software, adjacent industry
-  { person: p("tessellate-1", "Nina Alvarez", "Head of Finance Operations", "tessellate"), opens: 5, clicks: ["pricing"], likes: 2, lastDaysAgo: 7 },
+  { person: p("tessellate-1", "Nina Alvarez", "Head of Talent", "tessellate"), opens: 5, clicks: ["pricing"], likes: 2, lastDaysAgo: 7 },
   // Helix: great fit, barely engaged
-  { person: p("helix-1", "Robert Chen", "Controller", "helix"), opens: 2, lastDaysAgo: 18 },
+  { person: p("helix-1", "Robert Chen", "HR Director", "helix"), opens: 2, lastDaysAgo: 18 },
   // Ostara: UK, food manufacturing
-  { person: p("ostara-1", "Fiona Clarke", "Finance Director", "ostara"), opens: 4, clicks: ["blog"], likes: 2, visits: 1, lastDaysAgo: 9 },
-  // Pinecrest: big healthcare, AP-level interest only
-  { person: p("pinecrest-1", "Sam Patel", "Accounts Payable Specialist", "pinecrest"), opens: 6, clicks: ["product"], likes: 3, lastDaysAgo: 4 },
-  { person: p("pinecrest-2", "Karen Doyle", "Senior Accountant", "pinecrest"), opens: 3, lastDaysAgo: 15 },
+  { person: p("ostara-1", "Fiona Clarke", "People Director", "ostara"), opens: 4, clicks: ["blog"], likes: 2, visits: 1, lastDaysAgo: 9 },
+  // Pinecrest: big healthcare, coordinator-level interest only
+  { person: p("pinecrest-1", "Sam Patel", "Recruitment Coordinator", "pinecrest"), opens: 6, clicks: ["product"], likes: 3, lastDaysAgo: 4 },
+  { person: p("pinecrest-2", "Karen Doyle", "HR Generalist", "pinecrest"), opens: 3, lastDaysAgo: 15 },
   // Arbor: small healthcare
-  { person: p("arbor-1", "Jasmine Wu", "Practice Finance Manager", "arbor"), opens: 4, clicks: ["pricing"], lastDaysAgo: 10 },
+  { person: p("arbor-1", "Jasmine Wu", "Practice HR Manager", "arbor"), opens: 4, clicks: ["pricing"], lastDaysAgo: 10 },
   // Halcyon: big EU logistics, old activity
-  { person: p("halcyon-1", "Lukas Brandt", "Head of Accounts Payable", "halcyon"), opens: 3, likes: 2, visits: 1, lastDaysAgo: 27 },
+  { person: p("halcyon-1", "Lukas Brandt", "Head of Talent Acquisition", "halcyon"), opens: 3, likes: 2, visits: 1, lastDaysAgo: 27 },
   // Vantage: small manufacturer, enthusiastic
   { person: p("vantage-1", "Chris Ortega", "Co-founder & COO", "vantage"), opens: 6, clicks: ["pricing"], likes: 4, comments: 1, lastDaysAgo: 3 },
   // Nimbus: wrong industry and region
-  { person: p("nimbus-1", "Aiko Tanaka", "Finance Manager", "nimbus"), opens: 5, likes: 2, lastDaysAgo: 6 },
+  { person: p("nimbus-1", "Aiko Tanaka", "HR Manager", "nimbus"), opens: 5, likes: 2, lastDaysAgo: 6 },
   // Crumb: far too small
   { person: p("crumb-1", "Ben Marsh", "Owner", "crumb"), opens: 6, likes: 5, comments: 2, lastDaysAgo: 2 },
-  // Ledgerlab: consultancy, very engaged (likely to partner or resell, not to buy)
+  // Stafflab: recruitment agency, very engaged (a partner, not a buyer)
   { person: p("ledgerlab-1", "Olivia Stone", "Partner", "ledgerlab"), opens: 6, clicks: ["pricing", "case-study", "product"], likes: 6, comments: 4, reposts: 2, visits: 5, lastDaysAgo: 1 },
   { person: p("ledgerlab-2", "Ravi Menon", "Senior Consultant", "ledgerlab"), opens: 5, likes: 3, visits: 2, lastDaysAgo: 2 },
-  // Payquill: competitor watching us
+  // Hireloop: competitor watching us
   { person: p("payquill-1", "Derek Hall", "Product Marketing Manager", "payquill"), opens: 6, clicks: ["pricing", "pricing", "product"], visits: 6, likes: 1, lastDaysAgo: 1 },
   // Kitebase: existing customer
-  { person: p("kitebase-1", "Sam Okafor", "Head of Finance Operations", "kitebase"), opens: 5, likes: 3, reposts: 1, lastDaysAgo: 3 },
+  { person: p("kitebase-1", "Sam Okafor", "Head of Talent Acquisition", "kitebase"), opens: 5, likes: 3, reposts: 1, lastDaysAgo: 3 },
   // Individuals with no company
-  { person: p("ind-1", "Jordan Price", "Accounting student", null), opens: 6, likes: 6, comments: 3, lastDaysAgo: 1 },
-  { person: p("ind-2", "Mia Kaur", "Open to work: AP specialist", null), opens: 4, likes: 4, visits: 2, lastDaysAgo: 2 },
+  { person: p("ind-1", "Jordan Price", "HR student", null), opens: 6, likes: 6, comments: 3, lastDaysAgo: 1 },
+  { person: p("ind-2", "Mia Kaur", "Open to work: recruiter", null), opens: 4, likes: 4, visits: 2, lastDaysAgo: 2 },
 ];
 
 export const PEOPLE: Person[] = SPECS.map((s) => s.person);

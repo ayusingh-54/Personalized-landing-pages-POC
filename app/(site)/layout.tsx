@@ -29,7 +29,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main>{children}</main>
       <footer className="site-footer">
         <span>© {BRAND.name}. A fictional company made for this demo.</span>
-        <span>Accounts payable automation for finance teams.</span>
+        <span>A hiring platform for talent acquisition teams.</span>
       </footer>
     </div>
   );
